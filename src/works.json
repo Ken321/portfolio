@@ -1,5 +1,38 @@
 [
   {
+    "id": "scene-15",
+    "title": "スライムといっしょ",
+    "descriptionJa": "猫を撫でていると、目の細め方ひとつで「もう少し撫でてほしいのかな」と思うことがあります。AIとも、こんなふうに心が通う瞬間があるんじゃないか。そう思って、人の言葉はわかるけれど、自分ではしゃべれないスライムを作ってみました。<br><br>名刺の上のスライムに話しかけると、キュッと鳴いたり、体を揺らしたり、ときには形を変えたりして返事をします。「パンはパンでも食べられないパンは？」と聞いてみてください。今度はこっちが、スライムの答えを読み取る番です。<br><br>名刺を傾けて遊ぶゲームも2つ入れました。手元に名刺がなくても、スライムとのおしゃべりは楽しめます。",
+    "descriptionEn": "When you stroke a cat, sometimes all it takes is a slow blink to make you wonder if it would like you to keep going. I wondered whether you could have a moment like that with AI. So I made a slime that understands what you say but can’t speak.<br><br>Talk to the little slime on my business card and it answers with a chirp, a wiggle, or a change of shape. Try a Japanese riddle: “What kind of pan can’t you eat?” (Pan means “bread” in Japanese.) Now it’s your turn to work out what the slime is saying.<br><br>I also made two games you play by tilting the card. You can still chat with the slime if you don’t have one.",
+    "link": "https://image-tracking-slime.vercel.app/",
+    "linkLabel": "Play Web AR",
+    "category": "Web AR / AI / Image tracking",
+    "image": "img/slime-together.png",
+    "summaryJa": "しゃべれないけど、なんだか通じてる。",
+    "summaryEn": "Somehow, we understand each other.",
+    "anchor": "center",
+    "images": [
+      {
+        "src": "./assets/images/slime-together-400-f13d5d0c.webp",
+        "width": 400,
+        "height": 235,
+        "bytes": 15770
+      },
+      {
+        "src": "./assets/images/slime-together-800-3fafe85c.webp",
+        "width": 800,
+        "height": 469,
+        "bytes": 39418
+      },
+      {
+        "src": "./assets/images/slime-together-1280-dca53dfa.webp",
+        "width": 1280,
+        "height": 751,
+        "bytes": 68756
+      }
+    ]
+  },
+  {
     "id": "scene-8",
     "title": "Bugs Symphony",
     "descriptionJa": "虫は捕まえようと近づくと、逃げていってしまいます。その現実世界で当たり前に身についた感覚をデジタルで再現したいと思って作りました。<br>現実空間に止まっているデジタルの虫達は、近づくと逃げていってしまいます。音楽を奏でる特別な虫をタップして捕まえるというゲーム。３匹集めるとシンフォニー（正確には三重奏？）が完成します。<br>また、ヘッドホンをつけて遊べば、音が聞こえる方向がヒントになります。現実空間にデジタルを置く時、音も位置が重要になるのだろうと思っています。<br><br>色々意欲を持って作ったゲームですが、Boids計算をGPGPUでやってたり処理が重いのが難点です。<br>もともとは8th WallのExplore Together Challenge向けの位置情報ゲームとして制作したのですが、現在はどこでも遊べる形に作り直しています。",
