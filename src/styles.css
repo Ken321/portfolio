@@ -176,3 +176,8 @@
 @media(max-width:600px){.voice-stage .voice-caption{margin-inline:20px}}
 .voice-controls [data-voice-completed]:disabled{width:100%;background:var(--ink);color:var(--bg);border-color:var(--ink);opacity:1}
 .voice-controls [data-voice-completed]:hover,.voice-controls [data-voice-completed]:focus-visible{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+/* Keep experience availability visible without dimming the project artwork. */
+.work-thumbnail{position:relative}
+.work-status{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:30px;height:30px;padding:5px;color:#6b7280;background:rgba(255,255,255,.94);border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.1);line-height:1}
+.work-status svg{display:block;width:20px;height:20px}

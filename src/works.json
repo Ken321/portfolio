@@ -149,6 +149,7 @@
   {
     "id": "scene-7",
     "title": "TENORI Friends",
+    "unavailable": true,
     "descriptionJa": "ARが当たり前の世界では、SlackやLINEのようなコミュニケーションツールはどんな形になるのだろう？<br>それを考えていた時に一つの突飛な案が、小さな人形が相手のアバターとなりそれとコミュニケーションするというもの。AIの時代なので、相手が実際に繋がっていなくてもコミュニケーションが取れて、実際に繋がったり繋がらなかったりが曖昧になる世界観です。体験したらどんな感じだろうと思って作ってみましたが、当時はAIがそれほどだったので、すぐに飽きてしまった。8thwallがオープンソースしたことでいくつかのライブラリが使えず現在休止中です。",
     "descriptionEn": "In a world where AR is commonplace, what might communication tools like Slack or LINE look like?<br>One rather outlandish idea was to have a little figure serve as someone’s avatar, and communicate with it. In the age of AI, you could interact even when the other person was not actually connected, blurring the line between being online and offline. I built it to see what that would feel like, but AI was not quite there at the time, and I soon lost interest. The project is currently on hold because some of its libraries became unavailable when 8th Wall went open source.",
     "link": "https://youtu.be/-SKVXbq8gUs?si=SsdnsV43orP-6hph",
@@ -176,6 +177,7 @@
   {
     "id": "scene-11",
     "title": "Hope for Haiti",
+    "unavailable": true,
     "descriptionJa": "8th Wall × Hope for Haiti Challengeに向けて制作したAR体験。<br>ハイチに関する情報や動画を映す布のスクリーンが、目の前に並びます。やりたかったのは、スクリーンをくぐり抜けるという感触です。スクリーンを見ながら進むと、布が柔らかく形を変え捲れ上がっていく。本当に布を押しのけて進んでいるような気がしてきます。<br>このチャレンジでは、ハイチの現状を知ってもらうことが重要だったので、情報を見てくれるユーザーを少しでももてなす意味で、足元に花を咲かせ、最後には花びらが舞う演出を入れています。",
     "descriptionEn": "An AR experience made for the 8th Wall × Hope for Haiti Challenge.<br>Fabric screens displaying information and videos about Haiti line up in front of you. What I wanted to explore was the sensation of walking through them. As you move forward while looking at a screen, the fabric gently deforms and lifts out of your way. It starts to feel as though you are really pushing through cloth.<br>The challenge was about helping people understand Haiti’s situation. To offer a small welcome to those taking the time to learn, I added flowers blooming at their feet and petals drifting through the air at the end.",
     "link": "https://www.8thwall.com/bench/hope-for-haiti-challenge",
@@ -203,6 +205,7 @@
   {
     "id": "scene-10",
     "title": "AR Business Card",
+    "unavailable": true,
     "descriptionJa": "モノを傾けると、その上のモノが滑り落ちる。誰もが知っている動きをARの操作に使えないかと考えた、Benchの名刺アプリです。<br><br>名刺にカメラを向けると、Benchメンバーのアバターが現れます。名刺を傾けるとバランスを崩し、上下に動かすと跳ね上がる。試しているうちにその動きが面白くなり、丸まったアバターを弾ませるジャグリングと、二階建ての玉転がし迷路も作りました。<br><br>名刺を、現実とARをつなぐ操作の道具にする試み。iOSアプリとして作ったのでダウンロードしてもらうというハードルがありました。現在WEB ARで似たAR体験を制作中です。",
     "descriptionEn": "Tilt something, and whatever is on top slides off. This Bench business-card app explores whether that familiar motion can become an AR control.<br><br>Point your camera at a business card and a Bench member’s avatar appears. Tilt the card and the avatar loses its balance; move it up and down and the avatar bounces. As I experimented, the movement became entertaining in its own right, so I also made a juggling game with curled-up avatars and a two-level rolling-ball maze.<br><br>It is an attempt to make a business card into a physical control connecting the real world and AR. Building it as an iOS app meant people had to download it first. I am now creating a similar experience in Web AR.",
     "link": "https://x.com/321kn/status/1541271768639238144",
