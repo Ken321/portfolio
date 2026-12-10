@@ -65,20 +65,34 @@ export function createHandlers({store, queue, getKey, env, fetcher=fetch, now=Da
       const token=randomBytes(24).toString('hex');
       const slot=await store.reserve(token,now(),Number(env.VOICE_DAILY_CALL_LIMIT||20));
       if(slot===null)return reply(429,{error:'limit'});
-      let id, upstreamStarted=false;
+      let id, upstreamStarted=false, failurePhase='cleanup_schedule', upstreamFailure;
       try {
         // Schedule BEFORE creating a paid call. No call starts without a durable cleanup job.
         await queue(token,seconds+30);
         const form=new FormData();form.set('sdp',body);
         form.set('session',JSON.stringify({type:'realtime',model:env.OPENAI_REALTIME_MODEL||'gpt-realtime-2.1-mini',instructions:useNotes?instructions:portfolioInstructions,tools:useNotes?referenceTools:[],max_output_tokens:4096,audio:{input:{turn_detection:{type:'server_vad',create_response:true,interrupt_response:true,silence_duration_ms:650}},output:{voice:env.OPENAI_REALTIME_VOICE||'echo'}}}));
+        failurePhase='upstream_connect';
         upstreamStarted=true;
         const r=await fetcher('https://api.openai.com/v1/realtime/calls',{method:'POST',headers:{Authorization:`Bearer ${key}`},body:form,signal:AbortSignal.timeout(20000)});
-        if(!r.ok){upstreamStarted=false;throw Error('upstream');}
+        if(!r.ok){
+          upstreamStarted=false;
+          // Only fixed classifications cross this boundary, never raw upstream text.
+          const knownCodes=new Set(['invalid_api_key','insufficient_quota','billing_hard_limit_reached','rate_limit_exceeded','model_not_found','unsupported_parameter','invalid_value','invalid_request_error','permission_denied']);
+          const knownParams=new Set(['model','max_output_tokens','audio.output.voice','session.model','session.max_output_tokens','session.audio.output.voice','session.tools','sdp']);
+          let detail;try{detail=await r.json();}catch{}
+          upstreamFailure={upstreamStatus:r.status,upstreamCode:knownCodes.has(detail?.error?.code)?detail.error.code:'other'};
+          if(knownParams.has(detail?.error?.param))upstreamFailure.upstreamParam=detail.error.param;
+          throw Error('upstream');
+        }
+        failurePhase='call_id';
         id=r.headers.get('location')?.split('/').pop();
         if(!id)throw Error('call_id');
+        failurePhase='activate';
         await store.activate(token,id);
         // Precise normal deadline; the pre-created job is an idempotent safety net.
+        failurePhase='deadline_schedule';
         await queue(token,seconds);
+        failurePhase='read_answer';
         const sdp=await r.text();
         log(JSON.stringify({event:'session_started',durationMs:now()-start}));
         return reply(200,{sdp,token,maxSeconds:seconds});
@@ -88,8 +102,9 @@ export function createHandlers({store, queue, getKey, env, fetcher=fetch, now=Da
         } else if(!upstreamStarted)await store.release(token,slot);
         // Ambiguous upstream result stays occupied rather than allowing unlimited retries.
         // Durable pending row and DLQ expose this rare case for operator investigation.
-        log(JSON.stringify({event:'session_failed',unknownCall:upstreamStarted&&!id}));
-        return reply(502,{error:'connection'});
+        const diagnosis={phase:failurePhase,...upstreamFailure};
+        log(JSON.stringify({event:'session_failed',unknownCall:upstreamStarted&&!id,...diagnosis}));
+        return reply(502,{error:'connection',...diagnosis});
       }
     } catch {log(JSON.stringify({event:'request_failed',path}));return reply(503,{error:'unavailable'});}
   }

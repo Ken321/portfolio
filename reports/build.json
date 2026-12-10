@@ -570,12 +570,12 @@
       "format": "esm"
     },
     "src/voice-diagnostics.js": {
-      "bytes": 1756,
+      "bytes": 2268,
       "imports": [],
       "format": "esm"
     },
     "src/voice.js": {
-      "bytes": 12119,
+      "bytes": 12938,
       "imports": [
         {
           "path": "src/voice-deadline.js",
@@ -632,14 +632,14 @@
     }
   },
   "outputs": {
-    "assets/build/app-EWZIIKCU.js": {
+    "assets/build/app-SUEMBFEL.js": {
       "imports": [
         {
           "path": "assets/build/effects-controller-KMR3RCGP.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "assets/build/voice-I46S2SOM.js",
+          "path": "assets/build/voice-WQZZ53NN.js",
           "kind": "dynamic-import"
         }
       ],
@@ -987,7 +987,7 @@
       },
       "bytes": 844
     },
-    "assets/build/voice-I46S2SOM.js": {
+    "assets/build/voice-WQZZ53NN.js": {
       "imports": [
         {
           "path": "assets/build/chunk-DSOSAS5T.js",
@@ -1009,13 +1009,13 @@
           "bytesInOutput": 1323
         },
         "src/voice-diagnostics.js": {
-          "bytesInOutput": 1289
+          "bytesInOutput": 1609
         },
         "src/voice.js": {
-          "bytesInOutput": 11657
+          "bytesInOutput": 12660
         }
       },
-      "bytes": 20937
+      "bytes": 22260
     },
     "assets/build/chunk-DSOSAS5T.js": {
       "imports": [],

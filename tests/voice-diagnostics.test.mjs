@@ -14,3 +14,18 @@ test('storage is bounded, expires old entries, survives reload and tolerates dis
  assert.equal(log.read().length,300);assert.equal(createVoiceDiagnostics(storage).read().length,300);
  assert.doesNotThrow(()=>createVoiceDiagnostics({getItem(){throw Error();},setItem(){throw Error();}}).record('session.start'));
 });
+
+
+import {connectionFailureReason} from '../src/voice-diagnostics.js';
+test('server authentication, permissions and quota failures are not presented as retryable connection failures',()=>{
+ assert.equal(connectionFailureReason(502,{phase:'upstream_connect',upstreamStatus:401}),'service_auth');
+ assert.equal(connectionFailureReason(502,{phase:'upstream_connect',upstreamStatus:403}),'service_permission');
+ assert.equal(connectionFailureReason(502,{phase:'upstream_connect',upstreamStatus:429,upstreamCode:'insufficient_quota'}),'service_quota');
+});
+test('admission limits and legacy or malformed server failures preserve existing behavior',()=>{
+ assert.equal(connectionFailureReason(429,undefined),'limit');
+ for(const value of [undefined,null,'bad',{upstreamStatus:401},{phase:'cleanup_schedule',upstreamStatus:401},{phase:'upstream_connect',upstreamStatus:500}])assert.equal(connectionFailureReason(502,value),'connection');
+});
+test('unrecognized raw server text is never used as the error reason',()=>{
+ assert.equal(connectionFailureReason(502,{phase:'SECRET',message:'private transcript',upstreamCode:'sk-SECRET'}),'connection');
+});

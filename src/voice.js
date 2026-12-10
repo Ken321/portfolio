@@ -1,7 +1,7 @@
 import { createVoiceDeadline } from './voice-deadline.js';
 import { createUserTranscript } from './user-transcript.js';
 import { createNoteToolHandler } from './note-tools.js';
-import { createVoiceDiagnostics } from './voice-diagnostics.js';
+import { createVoiceDiagnostics, connectionFailureReason } from './voice-diagnostics.js';
 import { connectSpeechMeter } from './voice-motion.js';
 export function createVoice(root) {
   const start=root.querySelector('[data-voice-start]'),end=root.querySelector('[data-voice-end]'),mute=root.querySelector('[data-voice-mute]');
@@ -97,7 +97,7 @@ export function createVoice(root) {
       await r.pc.setLocalDescription(await r.pc.createOffer());
       r.offerStarted=performance.now();
       const response=await fetch(`${base}/voice/session?references=note-v1`,{method:'POST',headers:{'Content-Type':'application/sdp'},body:r.pc.localDescription.sdp,signal:r.abort.signal});
-      if(!response.ok)throw new Error(response.status===429?'limit':'connection');
+      if(!response.ok){let detail;try{detail=await response.json();}catch{}throw new Error(connectionFailureReason(response.status,detail));}
       const answer=await response.json();r.token=answer.token;
       if(run!==r){fetch(`${base}/voice/end`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:r.token})}).catch(()=>{});return;}
       r.deadline.arm(r.offerStarted,answer.maxSeconds);
@@ -106,6 +106,9 @@ export function createVoice(root) {
       if(run!==r)return;
       const message=error.name==='NotAllowedError'?text('マイクの許可が必要です。ブラウザーの設定から変更できます。','Microphone permission is required. Check your browser settings.'):
         error.message==='limit'?text('ただいま会話の受付をお休みしています。また後でどうぞ。','Voice chat is at capacity. Please try later.'):
+        error.message==='service_auth'?text('音声サービスの認証エラーです。管理者による設定の確認が必要です。','Voice service authentication failed. The site administrator needs to check its settings.'):
+        error.message==='service_permission'?text('音声サービスのアクセス設定に問題があります。管理者による確認が必要です。','Voice service access is unavailable. The site administrator needs to check its settings.'):
+        error.message==='service_quota'?text('音声サービスの利用上限に達しています。管理者による確認が必要です。','The voice service quota has been reached. The site administrator needs to check its settings.'):
         error.message==='not_configured'?text('音声会話は準備中です。','Voice chat is being prepared.'):
         text('接続できませんでした。もう一度お試しください。','Could not connect. Please try again.');
       finish(message);

@@ -78,3 +78,25 @@ test('AWS sessions default to Echo and honor an explicit voice override',async()
   assert.equal(session.model,'gpt-realtime-2.1-mini');
  }
 });
+
+
+test('connection diagnostics distinguish rejected upstream requests without exposing raw errors',async()=>{
+ for(const [status,code,param] of [[401,'invalid_api_key',null],[429,'insufficient_quota',null],[400,'unsupported_parameter','max_output_tokens']]){
+  const f=fixture({fetcher:async()=>new Response(JSON.stringify({error:{code,param,message:'SECRET v=0 private-transcript'}}),{status})});
+  const r=await f.request();const body=JSON.parse(r.body);
+  assert.equal(r.statusCode,502);assert.equal(body.error,'connection');assert.equal(body.phase,'upstream_connect');assert.equal(body.upstreamStatus,status);assert.equal(body.upstreamCode,code);
+  if(param)assert.equal(body.upstreamParam,param);else assert.equal(body.upstreamParam,undefined);
+  assert.equal(f.slots.size,0);assert.doesNotMatch(r.body+f.events.join(''),/SECRET|v=0|private-transcript/);
+ }
+});
+test('unknown upstream fields are reduced to a fixed classification',async()=>{
+ const f=fixture({fetcher:async()=>new Response(JSON.stringify({error:{code:'SECRET',param:'private-transcript',message:'SECRET'}}),{status:400})});
+ const r=await f.request();assert.equal(JSON.parse(r.body).upstreamCode,'other');assert.equal(JSON.parse(r.body).upstreamParam,undefined);assert.doesNotMatch(r.body+f.events.join(''),/SECRET|private-transcript/);
+});
+test('queue and ambiguous network failures preserve safe admission behavior and expose only phase',async()=>{
+ const q=fixture({queue:async()=>{throw Error('SECRET');}});const a=await q.request();assert.equal(JSON.parse(a.body).phase,'cleanup_schedule');assert.equal(q.counts().upstream,0);assert.equal(q.slots.size,0);
+ const n=fixture({fetcher:async()=>{throw Error('SECRET');}});const b=await n.request();assert.equal(JSON.parse(b.body).phase,'upstream_connect');assert.equal(n.slots.size,1);assert.doesNotMatch(a.body+b.body+n.events.join('')+q.events.join(''),/SECRET/);
+});
+test('non-JSON upstream rejection still returns status and frees a known failed call',async()=>{
+ const f=fixture({fetcher:async()=>new Response('SECRET',{status:503})});const r=await f.request();assert.equal(JSON.parse(r.body).upstreamStatus,503);assert.equal(JSON.parse(r.body).upstreamCode,'other');assert.equal(f.slots.size,0);assert.doesNotMatch(r.body+f.events.join(''),/SECRET/);
+});

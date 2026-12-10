@@ -23,3 +23,14 @@ export function createVoiceDiagnostics(storage){
   };
   return {record,event:e=>{const row=responseMetadata(e);if(row){const {event,...details}=row;record(event,details);}},read:()=>JSON.parse(JSON.stringify(rows.filter(r=>r.at>Date.now()-TTL)))};
 }
+
+// Classify only fixed server metadata; never display raw upstream error messages.
+export function connectionFailureReason(status, detail) {
+  if(status===429)return 'limit';
+  if(detail?.phase==='upstream_connect') {
+    if(detail.upstreamStatus===401)return 'service_auth';
+    if(detail.upstreamStatus===403)return 'service_permission';
+    if(detail.upstreamStatus===429&&['insufficient_quota','billing_hard_limit_reached'].includes(detail.upstreamCode))return 'service_quota';
+  }
+  return 'connection';
+}
